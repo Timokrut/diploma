@@ -1,0 +1,5 @@
+/.venv/
+/.pki/
+/.firefox-lab/
+/captures/local/
+__pycache__/

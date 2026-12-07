@@ -1,0 +1,36 @@
+|Time     | 127.0.0.1                             |
+|         |                   | 127.0.0.1         |
+|0.012404761|         35822 → 8443 [SYN] S          |TCP: 35822 → 8443 [SYN] Seq=0 Win=65495 Len=0 MSS=65495 SACK_PERM TSval=1727169376 TSecr=0 WS=1024
+|         |(35822)  ------------------>  (8443)   |
+|0.012411514|         8443 → 35822 [SYN, A          |TCP: 8443 → 35822 [SYN, ACK] Seq=0 Ack=1 Win=65483 Len=0 MSS=65495 SACK_PERM TSval=754913476 TSecr=1727169376 WS=1024
+|         |(35822)  <------------------  (8443)   |
+|0.012417746|         35822 → 8443 [ACK] S          |TCP: 35822 → 8443 [ACK] Seq=1 Ack=1 Win=65536 Len=0 TSval=1727169376 TSecr=754913476
+|         |(35822)  ------------------>  (8443)   |
+|0.013024544|         Client Hello (SNI=lo          |TLSv1.3: Client Hello (SNI=localhost)
+|         |(35822)  ------------------>  (8443)   |
+|0.013029333|         8443 → 35822 [ACK] S          |TCP: 8443 → 35822 [ACK] Seq=1 Ack=1494 Win=78848 Len=0 TSval=754913476 TSecr=1727169376
+|         |(35822)  <------------------  (8443)   |
+|0.017400037|         Server Hello, Change          |TLSv1.3: Server Hello, Change Cipher Spec, Application Data, Application Data, Application Data, Application Data
+|         |(35822)  <------------------  (8443)   |
+|0.017405216|         35822 → 8443 [ACK] S          |TCP: 35822 → 8443 [ACK] Seq=1494 Ack=3257 Win=98304 Len=0 TSval=1727169381 TSecr=754913481
+|         |(35822)  ------------------>  (8443)   |
+|0.017918478|         Change Cipher Spec,           |TLSv1.3: Change Cipher Spec, Application Data
+|         |(35822)  ------------------>  (8443)   |
+|0.018032353|         Application Data              |TLSv1.3: Application Data
+|         |(35822)  ------------------>  (8443)   |
+|0.018084753|         Application Data, Ap          |TLSv1.3: Application Data, Application Data
+|         |(35822)  <------------------  (8443)   |
+|0.026066902|         Application Data              |TLSv1.3: Application Data
+|         |(35822)  <------------------  (8443)   |
+|0.026088072|         35822 → 8443 [ACK] S          |TCP: 35822 → 8443 [ACK] Seq=1674 Ack=3923 Win=100352 Len=0 TSval=1727169389 TSecr=754913481
+|         |(35822)  ------------------>  (8443)   |
+|0.026104603|         Application Data              |TLSv1.3: Application Data
+|         |(35822)  <------------------  (8443)   |
+|0.026172402|         Application Data              |TLSv1.3: Application Data
+|         |(35822)  ------------------>  (8443)   |
+|0.026212437|         35822 → 8443 [FIN, A          |TCP: 35822 → 8443 [FIN, ACK] Seq=1698 Ack=3962 Win=100352 Len=0 TSval=1727169389 TSecr=754913489
+|         |(35822)  ------------------>  (8443)   |
+|0.026232044|         Application Data              |TLSv1.3: Application Data
+|         |(35822)  <------------------  (8443)   |
+|0.026245099|         35822 → 8443 [RST] S          |TCP: 35822 → 8443 [RST] Seq=1699 Win=0 Len=0
+|         |(35822)  ------------------>  (8443)   |
