@@ -44,6 +44,7 @@ basicConstraints=critical,CA:FALSE
 keyUsage=critical,digitalSignature
 extendedKeyUsage=serverAuth
 subjectAltName=DNS:localhost
+authorityKeyIdentifier=keyid:always
 CONFIG
 
 openssl x509 -req -in .pki/server.csr -CA .pki/root.crt -CAkey .pki/root.key \
@@ -73,13 +74,11 @@ openssl verify -x509_strict -CAfile .pki/root.crt -purpose sslserver \
 Третий терминал выполняет проверки. Первая команда обращается к HTTP. Вторая проверяет HTTPS с обычным хранилищем доверия и в новом окружении завершается ошибкой неизвестного издателя. Третья передаёт учебный корень и ограничивает соединение TLS 1.3. Успешные запросы возвращают одинаковый текст.
 
 ```bash
-curl --ipv4 --noproxy '*' --http1.1 http://localhost:8080/
-curl --ipv4 --noproxy '*' --http1.1 https://localhost:8443/
-curl --ipv4 --noproxy '*' --http1.1 --tlsv1.3 --tls-max 1.3 \
-  --cacert .pki/root.crt https://localhost:8443/
+curl http://localhost:8080/ - 200
+curl https://localhost:8443/ - ошибка - неизвестный сертификат
+curl --cacert .pki/root.crt https://localhost:8443/ - 200
+curl --cacert .pki/root.crt https:127.0.0.1//:8443/ - ошибка, тк неизвестное имя 
 ```
-
-Параметр `--ipv4` фиксирует TCP-соединение по IPv4, поскольку сервер слушает `127.0.0.1`. В URL HTTPS остаётся `localhost`, чтобы проверяемое имя совпало с DNS-именем в SAN. Если использовать `https://127.0.0.1:8443/`, проверка имени завершится ошибкой: IP-адрес в SAN не указан. `--cacert` меняет набор доверенных сертификатов только для конкретного запуска curl.
 
 ## 4. Сравнить временные диаграммы в Wireshark
 
@@ -93,8 +92,16 @@ curl --ipv4 --noproxy '*' --http1.1 --tlsv1.3 --tls-max 1.3 \
 
 Чтобы увидеть HTTP внутри своего TLS-сеанса, можно повторить HTTPS-запрос с журналом ключей. Для этого запусти команду с префиксом `SSLKEYLOGFILE="$PWD/.pki/session.keys"` и затем укажи этот файл в **Preferences → Protocols → TLS → (Pre)-Master-Secret log filename**. Журнал нужен именно от сеанса из открытого захвата. Он позволяет расшифровать этот трафик, поэтому хранится локально. [Расшифровка TLS в Wireshark](https://wiki.wireshark.org/TLS).
 
-## 5. Проверить доверие в Firefox
+tls_keylog=$(mktemp /tmp/diploma-tls.XXXXXXXX)
 
+printf 'GET / HTTP/1.1\r\nHost: localhost:8443\r\nConnection: close\r\n\r\n' |
+  openssl s_client -connect 127.0.0.1:8443 -servername localhost \
+    -CAfile .pki/root.crt -verify_hostname localhost -verify_return_error \
+    -tls1_3 -keylogfile "$tls_keylog" -brief -ign_eof
+
+printf '\nФайл для Wireshark: %s\n' "$tls_keylog"
+
+## 5. Проверить доверие в Firefox
 Создай отдельный профиль и открой тестовый сайт. При первом открытии ожидается предупреждение о неизвестном издателе.
 
 ```bash
